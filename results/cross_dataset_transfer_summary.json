@@ -1,27 +1,27 @@
 {
-  "shared_features": 76,
+  "shared_features": 28,
   "base_rate_attack": {
     "dnp3": 0.9091,
-    "iec104": 0.9167
+    "circe_iec104": 0.9781
   },
   "indomain_dnp3": {
-    "acc": 0.9904,
-    "attack_recall": 0.9965,
+    "acc": 0.9914,
+    "attack_recall": 0.9975,
     "normal_recall": 0.93
   },
-  "indomain_iec104": {
+  "indomain_circe_iec104": {
     "acc": 1.0,
     "attack_recall": 1.0,
     "normal_recall": 1.0
   },
-  "transfer_dnp3_to_iec104": {
-    "acc": 0.9167,
+  "transfer_dnp3_to_circe": {
+    "acc": 0.9781,
     "attack_recall": 1.0,
     "normal_recall": 0.0
   },
-  "transfer_iec104_to_dnp3": {
-    "acc": 0.8428,
-    "attack_recall": 0.9266,
+  "transfer_circe_to_dnp3": {
+    "acc": 0.8133,
+    "attack_recall": 0.8941,
     "normal_recall": 0.0045
   }
 }
