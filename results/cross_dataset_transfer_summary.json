@@ -1,0 +1,27 @@
+{
+  "shared_features": 76,
+  "base_rate_attack": {
+    "dnp3": 0.9091,
+    "iec104": 0.9167
+  },
+  "indomain_dnp3": {
+    "acc": 0.9904,
+    "attack_recall": 0.9965,
+    "normal_recall": 0.93
+  },
+  "indomain_iec104": {
+    "acc": 1.0,
+    "attack_recall": 1.0,
+    "normal_recall": 1.0
+  },
+  "transfer_dnp3_to_iec104": {
+    "acc": 0.9167,
+    "attack_recall": 1.0,
+    "normal_recall": 0.0
+  },
+  "transfer_iec104_to_dnp3": {
+    "acc": 0.8428,
+    "attack_recall": 0.9266,
+    "normal_recall": 0.0045
+  }
+}

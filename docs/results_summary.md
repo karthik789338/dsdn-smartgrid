@@ -121,3 +121,53 @@ Reading:
   attack family on a separate day, so a temporal split also holds out whole
   attack classes -- it is confounded with cross-family generalization and is not a
   leakage measure. LOFO is the correct unseen-attack metric.
+
+## Multi-dataset generalization (detector)
+
+To test whether the detector results generalize beyond the single ITHACA DNP3
+benchmark, we ran the same four conditions on two additional public SCADA
+datasets and added a cross-protocol transfer test. All use CICFlowMeter flow
+features, so the pipeline (gridcad/ithaca_detector.py) transfers with only the
+data loader changed. Scripts: `gridcad/iec104_detector.py`,
+`gridcad/circe_detector.py`, `gridcad/cross_dataset_transfer.py`; outputs in
+`results/`.
+
+| Dataset (protocol, source) | n | RF multiclass | leakage infl. | RF LOFO (unseen family) |
+|---|---|---|---|---|
+| ITHACA DNP3 (testbed) | 7326 | 0.9945 | +0.003 | 0.905 |
+| ITHACA IEC-104 (testbed) | 6828 | 0.738 | -0.002 | 0.909 |
+| CIRCE IEC-104 (real substation) | 11634 | 0.9983 | +0.0003 | 0.917 |
+
+Honest reading per dataset:
+
+- **CIRCE (real substation IEC-104):** strongest external validation. On real
+  substation traffic the RF reproduces the ~99% multiclass headline (0.9983, MLP
+  0.9934), identity-leakage inflation is ~0 (+0.0003), and unseen-family LOFO is
+  0.917 (MLP 0.983). Weak unseen family is NTPDDOS (RF LOFO 0.447). Caveat: the
+  NORMAL/MITM/FLOOD classes are small (255/26/108 flows), and the time-ordered
+  binary split (0.927) sits below its 0.978 base rate because each attack is a
+  separate capture -- the same time-blocked confound seen on DNP3, not leakage.
+
+- **ITHACA IEC-104 (testbed):** supports the security-relevant claim but not the
+  headline. Binary attack detection is near-perfect (temporal 0.9995; base rate
+  0.917) and unseen-family LOFO is strong (10 of 11 families at 1.0; only
+  m_sp_na_1_DoS at 0.0, the IEC-104 analogue of DNP3 REPLAY), with ~0 leakage.
+  But fine-grained 12-class attack typing is weak (RF 0.738 / MLP 0.584),
+  because many IEC-104 classes are near-duplicate ASDU command variants (a DoS
+  and non-DoS version of the same type) that CICFlowMeter features do not
+  separate. Claim from IEC-104: detection and unseen-attack generalization
+  transfer; the 99% multiclass headline does not.
+
+- **Cross-protocol transfer (DNP3 <-> IEC-104, shared 76 features, binary):** a
+  frozen model does NOT transfer across protocols. In-domain binary detection is
+  0.990 (DNP3) and 1.000 (IEC-104), but training on one protocol and testing on
+  the other collapses to "flag everything" (normal-recall ~0; accuracy equals the
+  base rate). The methodology generalizes -- retrain per protocol and it works --
+  but one model is not portable across protocols. This bounds the generalization
+  claim correctly.
+
+- **Modbus (CIC Modbus 2023):** not run. The CIC distribution is access-gated
+  (the dataset directory redirects to a registration form), so it cannot be
+  fetched unattended; openly-available Modbus smart-grid alternatives are too
+  thin for this analysis (single attack family plus a label-leaking ARP
+  indicator). Left for a manual download via the CIC access form.

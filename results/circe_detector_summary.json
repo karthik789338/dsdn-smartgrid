@@ -1,0 +1,81 @@
+{
+  "dataset": "CIRCE real-substation IEC-104 (Zenodo 15487636, processed-iec104, CICFlowMeter)",
+  "classes": [
+    "DOS",
+    "FLOOD",
+    "FUZZY",
+    "IEC104STARVATION",
+    "MITM",
+    "NORMAL",
+    "NTPDDOS",
+    "PORTSCAN"
+  ],
+  "class_counts": {
+    "DOS": 3000,
+    "FLOOD": 108,
+    "FUZZY": 939,
+    "IEC104STARVATION": 2028,
+    "MITM": 26,
+    "NORMAL": 255,
+    "NTPDDOS": 2278,
+    "PORTSCAN": 3000
+  },
+  "n": 11634,
+  "n_features_all": 79,
+  "n_features_behavioural": 76,
+  "temporal_split_uses_timestamp": true,
+  "results": {
+    "rf": {
+      "multiclass_all_random": {
+        "acc": 0.9983,
+        "macro_f1": 0.9743
+      },
+      "multiclass_behavioural_random": {
+        "acc": 0.998,
+        "macro_f1": 0.9687
+      },
+      "leakage_inflation_acc": 0.0003,
+      "binary_temporal": {
+        "acc": 0.927,
+        "attack_recall": 1.0,
+        "note": "CIRCE attacks are separate captures; time-ordered split also shifts attack classes"
+      },
+      "leave_one_family_out_detection": {
+        "DOS": 1.0,
+        "FLOOD": 0.9722,
+        "FUZZY": 1.0,
+        "IEC104STARVATION": 1.0,
+        "MITM": 1.0,
+        "NTPDDOS": 0.4473,
+        "PORTSCAN": 1.0
+      },
+      "lofo_mean_detection": 0.9171
+    },
+    "mlp": {
+      "multiclass_all_random": {
+        "acc": 0.9934,
+        "macro_f1": 0.9469
+      },
+      "multiclass_behavioural_random": {
+        "acc": 0.9705,
+        "macro_f1": 0.8998
+      },
+      "leakage_inflation_acc": 0.0229,
+      "binary_temporal": {
+        "acc": 0.927,
+        "attack_recall": 1.0,
+        "note": "CIRCE attacks are separate captures; time-ordered split also shifts attack classes"
+      },
+      "leave_one_family_out_detection": {
+        "DOS": 0.9203,
+        "FLOOD": 0.963,
+        "FUZZY": 1.0,
+        "IEC104STARVATION": 1.0,
+        "MITM": 1.0,
+        "NTPDDOS": 1.0,
+        "PORTSCAN": 0.9997
+      },
+      "lofo_mean_detection": 0.9833
+    }
+  }
+}
