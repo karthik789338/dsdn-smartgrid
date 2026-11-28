@@ -82,7 +82,7 @@ produces. Raw outputs are in `results/`.
   ingest to enforcement. The deterministic fast path (detection ~0.02 ms/pkt
   amortized + rule decision 0.015 ms + physics verify ~0.3 ms) totals ~0.34 ms,
   three to four orders of magnitude faster than the ~1.9 s LLM advisory path,
-  which only proposes and is off the critical path. The live ONOS -> OVS
-  flow-install step needs the 3-node cluster running to time precisely;
-  controller mastership reactivity was measured at p50 2.48 s
-  (`controller_failover_summary.json`).
+  which only proposes and is off the critical path. The live ONOS -> OVS flow-install step was measured on the 3-node cluster at
+  p50 26 ms (p95 36 ms, p99 139 ms over 25 flows), giving an end-to-end
+  deterministic enforcement latency of ~27 ms -- about 70x faster than the LLM
+  path and well within a control cycle.
