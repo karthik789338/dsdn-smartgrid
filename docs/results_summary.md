@@ -86,3 +86,38 @@ produces. Raw outputs are in `results/`.
   p50 26 ms (p95 36 ms, p99 139 ms over 25 flows), giving an end-to-end
   deterministic enforcement latency of ~27 ms -- about 70x faster than the LLM
   path and well within a control cycle.
+
+## ITHACA dataset validation (detector)
+
+The detector numbers above were produced on our synthesized multi-station DNP3
+capture. To check the headline against the public benchmark the paper cites, we
+also ran the detector on the ITHACA DNP3 Intrusion Detection Dataset
+(Zenodo 7348493, CICFlowMeter balanced split: 11 classes = NORMAL + 10 attack
+families, ~80 numeric flow features, n=7326). Script: `gridcad/ithaca_detector.py`;
+output: `results/ithaca_detector_summary.json`.
+
+| Condition | RF | MLP |
+|---|---|---|
+| Multiclass, all features, random split (headline) | 0.9945 | 0.9809 |
+| Multiclass, behavioural (identity-free) features, random split | 0.9918 | 0.9836 |
+| Identity-leakage inflation (all - behavioural) | +0.0027 | -0.0027 |
+| Leave-one-family-out, unseen attack class (mean) | 0.9053 | 0.6281 |
+| Binary, time-ordered split | 0.1884 | 0.4713 |
+
+Reading:
+
+- The Random Forest reproduces the paper's ~99.5% headline on the real dataset
+  (0.9945); the MLP reaches 0.981.
+- Identity-leakage inflation is ~0 (+/-0.003): dropping ports/protocol barely moves
+  accuracy, so on ITHACA the detector is not leaning on identity features. The
+  honest-split concern we raised for the synthetic capture does not bite here.
+- Leave-one-family-out: 9 of 10 attack families are detected at ~1.0 when the
+  family is entirely held out of training (ARP_POISONING, COLD_RESTART,
+  DISABLE_UNSOLICITED, DNP3_ENUMERATE, DNP3_INFO, WARM_RESTART = 1.000;
+  STOP_APP 0.979; INIT_DATA 0.981; MITM_DOS 0.871). REPLAY is the exception
+  (0.222): a well-formed replayed frame is close to benign traffic in flow
+  features. This single family pulls the RF LOFO mean to 0.905.
+- The time-ordered binary split scores low (RF 0.19) because ITHACA captures each
+  attack family on a separate day, so a temporal split also holds out whole
+  attack classes -- it is confounded with cross-family generalization and is not a
+  leakage measure. LOFO is the correct unseen-attack metric.

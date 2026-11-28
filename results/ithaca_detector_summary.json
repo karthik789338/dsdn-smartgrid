@@ -1,0 +1,79 @@
+{
+  "dataset": "ITHACA DNP3 Intrusion Detection Dataset (Zenodo 7348493, CICFlowMeter balanced)",
+  "classes": [
+    "ARP_POISONING",
+    "COLD_RESTART",
+    "DISABLE_UNSOLICITED",
+    "DNP3_ENUMERATE",
+    "DNP3_INFO",
+    "INIT_DATA",
+    "MITM_DOS",
+    "NORMAL",
+    "REPLAY",
+    "STOP_APP",
+    "WARM_RESTART"
+  ],
+  "n": 7326,
+  "n_features_all": 80,
+  "n_features_behavioural": 77,
+  "results": {
+    "rf": {
+      "multiclass_all_random": {
+        "acc": 0.9945,
+        "macro_f1": 0.9945
+      },
+      "multiclass_behavioural_random": {
+        "acc": 0.9918,
+        "macro_f1": 0.9918
+      },
+      "leakage_inflation_acc": 0.0027,
+      "binary_temporal": {
+        "acc": 0.1884,
+        "attack_recall": 0.1599,
+        "note": "attacks are time-blocked in ITHACA, so a time-ordered split also shifts attack classes"
+      },
+      "leave_one_family_out_detection": {
+        "ARP_POISONING": 1.0,
+        "COLD_RESTART": 1.0,
+        "DISABLE_UNSOLICITED": 1.0,
+        "DNP3_ENUMERATE": 1.0,
+        "DNP3_INFO": 1.0,
+        "INIT_DATA": 0.9805,
+        "MITM_DOS": 0.8709,
+        "REPLAY": 0.2222,
+        "STOP_APP": 0.979,
+        "WARM_RESTART": 1.0
+      },
+      "lofo_mean_detection": 0.9053
+    },
+    "mlp": {
+      "multiclass_all_random": {
+        "acc": 0.9809,
+        "macro_f1": 0.9805
+      },
+      "multiclass_behavioural_random": {
+        "acc": 0.9836,
+        "macro_f1": 0.9834
+      },
+      "leakage_inflation_acc": -0.0027,
+      "binary_temporal": {
+        "acc": 0.4713,
+        "attack_recall": 0.4703,
+        "note": "attacks are time-blocked in ITHACA, so a time-ordered split also shifts attack classes"
+      },
+      "leave_one_family_out_detection": {
+        "ARP_POISONING": 1.0,
+        "COLD_RESTART": 0.9985,
+        "DISABLE_UNSOLICITED": 0.2132,
+        "DNP3_ENUMERATE": 1.0,
+        "DNP3_INFO": 1.0,
+        "INIT_DATA": 0.0,
+        "MITM_DOS": 0.9474,
+        "REPLAY": 0.1276,
+        "STOP_APP": 0.0,
+        "WARM_RESTART": 0.994
+      },
+      "lofo_mean_detection": 0.6281
+    }
+  }
+}
