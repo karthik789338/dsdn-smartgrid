@@ -151,6 +151,9 @@ features, so the pipeline transfers with only the data loader changed. Scripts:
   rate). The methodology generalizes -- retrain per protocol and it works -- but one
   model is not portable across protocols. This bounds the generalization claim.
 
-- **Modbus (CIC Modbus 2023):** being processed. The raw dataset is 17 GB of pcaps
-  with no pre-extracted flow features; flows are extracted with a fast extractor and
-  labeled from the attack-log time windows. Results will be added here.
+- **Modbus (CIC Modbus 2023):** evaluated but not included. The raw dataset ships no
+  ground-truth flow labels; labeling attack flows from the attack-log time windows
+  (compromised-IED scenario, the one where capture dates align) gave only moderate,
+  labeling-limited detection (~0.79 binary, weak attack-type typing), below the two
+  SCADA datasets above. The multi-dataset generalization claim is therefore scoped to
+  DNP3 and IEC-104.
