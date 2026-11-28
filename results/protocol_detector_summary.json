@@ -144,5 +144,34 @@
     "unsol_disable_flood": 1.0,
     "warm_restart": 1.0
   },
-  "lofo_mean_detection": 0.8944
+  "lofo_mean_detection": 0.8944,
+  "conditions_mlp": {
+    "A_full_random_LEAKY": {
+      "acc": 0.9405,
+      "macro_f1": 0.8538
+    },
+    "D_behavioral_campaignblocked_HONEST": {
+      "acc": 0.956,
+      "macro_f1": 0.874
+    },
+    "E_behavioral_timeblocked_TEMPORAL": {
+      "acc": 0.9765,
+      "macro_f1": 0.8696
+    }
+  },
+  "leakage_inflation_acc_mlp": -0.0154,
+  "temporal_leakage_inflation_acc_mlp": -0.036,
+  "leave_one_family_out_detection_mlp": {
+    "cold_restart": 1.0,
+    "fc_fuzzing": 1.0,
+    "injection_flood": 0.9944,
+    "master_impersonation": 0.1204,
+    "recon_sweep": 0.9239,
+    "replay": 0.4333,
+    "time_sync_manip": 1.0,
+    "unauthorized_operate": 1.0,
+    "unsol_disable_flood": 0.9889,
+    "warm_restart": 1.0
+  },
+  "lofo_mean_detection_mlp": 0.8461
 }

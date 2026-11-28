@@ -292,6 +292,31 @@ def main():
     summary["leave_one_family_out_detection"] = lofo
     summary["lofo_mean_detection"] = round(float(np.mean(list(lofo.values()))), 4)
 
+    # --- MLP detector (paper-consistent, Table II: 10 layers x 90, ReLU, Adam) ---
+    from sklearn.neural_network import MLPClassifier
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.pipeline import make_pipeline
+    mlp = lambda: make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(90,)*10, activation="relu", solver="adam", batch_size=32, early_stopping=True, n_iter_no_change=5, max_iter=300, random_state=0))
+    mA, mf1A, _ = run(Xf, y, r_tr, r_te, mlp())
+    mD, mf1D, _ = run(Xb, y, c_tr, c_te, mlp())
+    mE, mf1E, _ = run(Xb, y, t_tr, t_te, mlp())
+    summary["conditions_mlp"] = {
+        "A_full_random_LEAKY": {"acc": round(mA, 4), "macro_f1": round(mf1A, 4)},
+        "D_behavioral_campaignblocked_HONEST": {"acc": round(mD, 4), "macro_f1": round(mf1D, 4)},
+        "E_behavioral_timeblocked_TEMPORAL": {"acc": round(mE, 4), "macro_f1": round(mf1E, 4)},
+    }
+    summary["leakage_inflation_acc_mlp"] = round(mA - mD, 4)
+    summary["temporal_leakage_inflation_acc_mlp"] = round(mA - mE, 4)
+    lofo_mlp = {}
+    for fi, fam in enumerate(labels):
+        if fam == "benign":
+            continue
+        teI = np.where(y == fi)[0]; trI = np.where(y != fi)[0]
+        mm = mlp(); mm.fit(Xb[trI], ybin[trI]); predm = mm.predict(Xb[teI])
+        lofo_mlp[fam] = round(float((predm == 1).mean()), 4)
+    summary["leave_one_family_out_detection_mlp"] = lofo_mlp
+    summary["lofo_mean_detection_mlp"] = round(float(np.mean(list(lofo_mlp.values()))), 4)
+
     with open("results/protocol_detector_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
